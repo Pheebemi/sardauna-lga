@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: `dark:` utilities apply when <html> has `.dark`. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #131718;
+
+  /* Taraba map: neutral context LGAs + Sardauna label. */
+  --map-context-fill: #e9f1f1;
+  --map-context-stroke: #ffffff;
+  --map-label-fill: #134e4a;
+  --map-label-halo: #ffffff;
+}
+
+.dark {
+  --background: #081112;
+  --foreground: #e4e9e9;
+
+  --map-context-fill: #172628;
+  --map-context-stroke: #081112;
+  --map-label-fill: #99f6e4;
+  --map-label-halo: #081112;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* Design system: Geist Sans (weights 400–900) with system fallbacks. */
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
